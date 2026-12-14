@@ -159,10 +159,6 @@ I18N["zh-CN"] = {
         "All models": "全部模型",
         "Model rankings": "模型排行榜",
         "App rankings": "应用排行榜",
-        "Ori <harness>": "Ori <harness>",       // 产品名保留
-        "Ori Code": "Ori Code",                 // 产品名保留
-        "Ori Intern": "Ori Intern",             // 产品名保留
-        "Ori Desktop": "Ori Desktop",           // 产品名保留
         "Waitlist": "候补名单",
 
         /* ---- 控制台（Dashboard）---- */
@@ -491,11 +487,12 @@ I18N["zh-CN"] = {
         "Budgets & data": "预算与数据",
         "Manage spending limits and data sharing.": "管理消费限额与数据共享。",
         "Workspace budget": "工作区预算",
-        "Set daily, weekly, monthly, or lifetime spending limits.": "设置每日、每周、每月或终身消费限额。",
+        "Set daily, weekly, monthly, or lifetime spending limits.": "设置每日、每周、每月或永久消费限额。",
+        "\"Set daily, weekly, monthly, or lifetime spending limits.\"": "设置每日、每周、每月或永久消费限额。",
         "No limit set — this workspace can spend any amount.": "未设置限额 —— 该工作区可以消费任意金额。",
         "Add budget": "添加预算",
         "Save budgets": "保存预算",
-        "Lifetime": "终身",
+        "Lifetime": "永久",
         "Monthly": "每月",
         "Weekly": "每周",
         "Daily": "每日",
