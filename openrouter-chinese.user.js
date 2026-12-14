@@ -1,12 +1,12 @@
 // ==UserScript==
-// @name         OpenRouter 中文化插件（模板版）
+// @name         OpenRouter 中文化插件
 // @namespace    https://github.com/YuNINIya/openrouter-chinese
 // @description  中文化 OpenRouter (openrouter.ai) 界面的部分菜单及内容。架构参考 maboloshi/github-chinese 项目。
-// @version      0.2.2
+// @version      0.2.3
 // @author       YuNINIya
 // @license      GPL-3.0
 // @match        https://openrouter.ai/*
-// @require      https://raw.githubusercontent.com/YuNINIya/openrouter-chinese/main/locals.js?v0.2.2
+// @require      https://raw.githubusercontent.com/YuNINIya/openrouter-chinese/main/locals.js?v0.2.3
 // @run-at       document-idle
 // @grant        none
 // ==/UserScript==
@@ -56,11 +56,21 @@
         const text = el.textContent;
         if (!text || !text.trim() || CN_RE.test(text)) return;
         const dict = I18N["zh-CN"].public.static;
-        if (!Object.prototype.hasOwnProperty.call(dict, text)) return;
+        let zh = null;
+        if (Object.prototype.hasOwnProperty.call(dict, text)) {
+            zh = dict[text];
+        } else {
+            // 正则兜底：处理"词条+角标"聚合与含动态数字的形态（如 "$1 个会话"）
+            const rules = I18N["zh-CN"].public.regexp || [];
+            for (const [pattern, replacement] of rules) {
+                if (pattern.test(text)) { zh = text.replace(pattern, replacement); break; }
+            }
+        }
+        if (zh === null) return;
         let first = true;
         for (const child of el.childNodes) {
             if (child.nodeType === Node.TEXT_NODE) {
-                child.nodeValue = first ? dict[text] : "";
+                child.nodeValue = first ? zh : "";
                 first = false;
             }
         }
@@ -74,13 +84,19 @@
         if (zh !== null && zh !== text) node.nodeValue = zh;
     }
 
-    // 翻译元素上的属性（placeholder、aria-label）
+    // 翻译元素上的属性（placeholder、aria-label；input.value 仅整值命中词典时替换）
     function transAttrs(el) {
         for (const attr of ["placeholder", "aria-label"]) {
             const val = el.getAttribute && el.getAttribute(attr);
             if (!val || CN_RE.test(val)) continue;
             const zh = lookup(val);
             if (zh !== null && zh !== val) el.setAttribute(attr, zh);
+        }
+        // 只读展示型 input（如日期范围选择器）的 value：仅当整值精确命中静态词典才替换，
+        // 不走正则，避免改坏用户正在输入的内容
+        if (el.tagName === "INPUT" && el.readOnly && el.value && !CN_RE.test(el.value)) {
+            const dict = I18N["zh-CN"].public.static;
+            if (Object.prototype.hasOwnProperty.call(dict, el.value)) el.value = dict[el.value];
         }
     }
 
@@ -150,7 +166,7 @@
             subtree: true,
             characterData: true,
             attributes: true,
-            attributeFilter: ["placeholder", "aria-label"],
+            attributeFilter: ["placeholder", "aria-label", "value"],
         });
     }
 
