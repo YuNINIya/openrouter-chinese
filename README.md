@@ -1,31 +1,56 @@
-# OpenRouter 中文化插件（模板版）
+# OpenRouter 中文化插件
 
-参考 [maboloshi/github-chinese](https://github.com/maboloshi/github-chinese) 的架构，为 [openrouter.ai](https://openrouter.ai/) 做的汉化油猴脚本最简模板。
+参考 [maboloshi/github-chinese](https://github.com/maboloshi/github-chinese) 的架构，为 [openrouter.ai](https://openrouter.ai/) 做的汉化油猴脚本。
 
 ## 安装
 
 1. 浏览器装好 Tampermonkey / Violentmonkey 扩展
-2. 新建脚本，粘贴 openrouter-chinese.user.js 全部内容，保存
+2. 新建脚本，粘贴 `openrouter-chinese.user.js` 全部内容，保存
+   （脚本通过 `@require` 自动拉取词库 `locals.js`，无需手动装两份）
 3. 打开 https://openrouter.ai/ 即生效
 
-## 架构说明（精简自 github-chinese）
+## 文件结构（与 github-chinese 相同的主文件/词库分离）
 
-- **静态词典** `PUBLIC_STATIC`：英文整句 → 中文，精确匹配（区分大小写、含标点）
-- **正则规则** `PUBLIC_REGEXP`：处理含动态内容的句子，按顺序匹配第一条命中即停
-- **全量遍历**：页面加载后遍历一次 `document.body`
-- **MutationObserver**：OpenRouter 是 Next.js SPA，站内跳转/动态渲染的增量 DOM 由观察器实时翻译
-- **title 翻译**：静态词典 + 正则兜底
-- 含中文的文本节点直接跳过（防重复处理）；`pre/code/.notranslate` 内不翻译
+| 文件 | 职责 |
+|------|------|
+| `openrouter-chinese.user.js` | 主脚本：翻译逻辑（遍历、观察器、title 翻译），一般不动 |
+| `locals.js` | 词条库：所有中文词条集中在这里，日常维护只改这个文件 |
 
-## 后期扩充方式
+词库结构（对齐 github-chinese，为后期按页面拆分预留）：
 
-- 加词条：往 `PUBLIC_STATIC` 里加 `"English": "中文"`
-- 加动态句：往 `PUBLIC_REGEXP` 里加 `[/正则/, "替换"]`
-- 页面按类型拆分词典（对齐 github-chinese 的页面配置思路）时，再引入 pathname 分发
+```js
+I18N["zh-CN"] = {
+    public: {
+        static: { "English": "中文", ... },   // 静态词典：整句精确匹配
+        regexp: [ [/正则/, "替换"], ... ],     // 动态句：按顺序第一条命中即停
+        title: {
+            static: { ... },                  // 浏览器标题精确匹配
+            regexp: [ [/正则/, "替换"], ... ],
+        },
+    },
+};
+```
+
+## 主脚本翻译逻辑
+
+1. 静态词典精确匹配（优先）
+2. 正则规则处理含动态内容的句子
+3. 页面加载后全量遍历一次 `document.body`
+4. MutationObserver 实时翻译 SPA 路由切换/动态渲染的增量 DOM
+5. 每次变化后顺手翻译 `document.title`
+
+含中文的文本节点跳过（防重复）；`pre/code/.notranslate` 内不翻译。
+
+## 升级词库的注意事项
+
+`@require` 的 URL 带缓存参数（`?v0.2.0`）：改了 `locals.js` 之后，
+需要同步升主脚本的 `@version` 并更新这个参数，用户脚本才会拉到新词库。
 
 ## 已验证范围（2026-12-14）
 
-首页、/models（筛选器、视图切换、模型卡片标签）、/rankings（分类标签、图表选项）三个页面注入后均正常翻译，SPA 软导航（点导航按钮切换页面）后新内容可被观察器实时翻译。
+首页、/models（筛选器、视图切换、模型卡片标签）、/rankings（分类标签、图表选项）
+注入后均正常翻译，SPA 软导航后新内容被观察器实时翻译；主文件与词库分离后通过
+7 项集成自测（词典引用、标题翻译、文本节点翻译、中文跳过、长句正则）。
 
 ## 许可
 
