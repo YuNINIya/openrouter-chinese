@@ -2,11 +2,11 @@
 // @name         OpenRouter 中文化插件
 // @namespace    https://github.com/YuNINIya/openrouter-chinese
 // @description  中文化 OpenRouter (openrouter.ai) 界面的部分菜单及内容。架构参考 maboloshi/github-chinese 项目。
-// @version      0.2.3
+// @version      0.3.0
 // @author       YuNINIya
 // @license      GPL-3.0
 // @match        https://openrouter.ai/*
-// @require      https://raw.githubusercontent.com/YuNINIya/openrouter-chinese/main/locals.js?v0.2.3
+// @require      https://raw.githubusercontent.com/YuNINIya/openrouter-chinese/main/locals.js?v0.3.0
 // @run-at       document-idle
 // @grant        none
 // ==/UserScript==
@@ -76,11 +76,17 @@
         }
     }
 
-    // 翻译一个文本节点
+    // 翻译一个文本节点：带首尾空格的节点按 trim 后查词典，替换时保留空格
     function transTextNode(node) {
         const text = node.nodeValue;
         if (!text || !text.trim() || CN_RE.test(text)) return;
-        const zh = lookup(text);
+        let zh = lookup(text);
+        if (zh === null) {
+            const lead = text.match(/^\s*/)[0];
+            const trail = text.match(/\s*$/)[0];
+            const trimmed = lookup(text.trim());
+            if (trimmed !== null) zh = lead + trimmed + trail;
+        }
         if (zh !== null && zh !== text) node.nodeValue = zh;
     }
 
