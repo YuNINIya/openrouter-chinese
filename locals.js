@@ -156,6 +156,30 @@ I18N["zh-CN"] = {
         "Chart options": "图表选项",
         "Linear": "线性",
         "Log": "对数",
+        /* ---- 顶栏下拉菜单 ---- */
+        "All models": "全部模型",
+        "Model rankings": "模型排行榜",
+        "App rankings": "应用排行榜",
+        "Ori <harness>": "Ori <harness>",       // 产品名保留
+        "Ori Code": "Ori Code",                 // 产品名保留
+        "Ori Intern": "Ori Intern",             // 产品名保留
+        "Ori Desktop": "Ori Desktop",           // 产品名保留
+        "Waitlist": "候补名单",
+        "Account": "账户",
+        "Personal": "个人",
+        "Theme": "主题",
+        "Workspaces": "工作区",
+        "Profile": "个人资料",
+        "Activity": "活动记录",
+        "Logs": "日志",
+        "Recent sessions": "最近会话",
+        "Credits": "余额",
+        "Preferences": "偏好设置",
+        "Language": "语言",
+        "LanguageBeta": "语言",                  // 菜单项带 Beta 角标时整段文本
+        "Beta": "测试版",
+        "Sign out": "退出登录",
+        "Reset": "重置",
         "View all text models": "查看全部文本模型",
         "Usage data through": "用量数据截至",
         "Weekly usage of models across OpenRouter": "OpenRouter 全站模型每周用量",
