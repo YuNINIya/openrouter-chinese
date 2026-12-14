@@ -2,11 +2,11 @@
 // @name         OpenRouter 中文化插件
 // @namespace    https://github.com/YuNINIya/openrouter-chinese
 // @description  中文化 OpenRouter (openrouter.ai) 界面的部分菜单及内容。架构参考 maboloshi/github-chinese 项目。
-// @version      0.3.0
+// @version      0.3.1
 // @author       YuNINIya
 // @license      GPL-3.0
 // @match        https://openrouter.ai/*
-// @require      https://raw.githubusercontent.com/YuNINIya/openrouter-chinese/main/locals.js?v0.3.0
+// @require      https://raw.githubusercontent.com/YuNINIya/openrouter-chinese/main/locals.js?v0.3.1
 // @run-at       document-idle
 // @grant        none
 // ==/UserScript==

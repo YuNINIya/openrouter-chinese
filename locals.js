@@ -483,7 +483,7 @@ I18N["zh-CN"] = {
         "Tag every generation with structured metadata for AI usage reporting. View aggregated charts in the Activity page. Create up to 10 classifiers per workspace.":
             "为每条生成记录打上结构化元数据标签，用于 AI 用量统计。可在活动记录页查看汇总图表。每个工作区最多创建 10 个分类器。",
         // Settings 工作区设置页
-        "Manage your workspace identity, spending controls, and integrations.": "管���工作区身份、消费控制和集成。",
+        "Manage your workspace identity, spending controls, and integrations.": "管理工作区身份、消费控制和集成。",
         "General": "常规",
         "Manage this workspace's identity and URL.": "管理工作区的身份与 URL。",
         "Shown across OpenRouter and to workspace members.": "显示在 OpenRouter 全站及工作区成员面前。",
