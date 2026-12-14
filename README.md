@@ -41,6 +41,11 @@ I18N["zh-CN"] = {
 
 含中文的文本节点跳过（防重复）；`pre/code/.notranslate` 内不翻译。
 
+## 自动更新
+
+脚本头部带 `@updateURL` / `@downloadURL`（指向本仓库 raw 的主脚本），Tampermonkey 的
+「检查更新」会比对 `@version` 自动升级，并随 `@require` 的 `?v版本号` 参数一起拉取新词库。
+
 ## 升级词库的注意事项
 
 `@require` 的 URL 带缓存参数（`?v0.2.0`）：改了 `locals.js` 之后，
